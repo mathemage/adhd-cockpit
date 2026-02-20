@@ -1,0 +1,38 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Runway - ADHD Cockpit{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>📅 Runway</h2>
+  <a href="{% url 'runway:import_ics' %}" class="btn btn-outline-secondary btn-sm">Import ICS</a>
+</div>
+
+{% if next_event %}
+<div class="card border-primary mb-3">
+  <div class="card-body">
+    <h5>Next Up: {{ next_event.title }}</h5>
+    <p>{{ next_event.start_dt|date:"l H:i" }}</p>
+    {% if next_event.location %}<p class="text-muted">📍 {{ next_event.location }}</p>{% endif %}
+    <div hx-get="{% url 'runway:countdown' %}" hx-trigger="every 60s" hx-swap="innerHTML">
+      Loading countdown...
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if events %}
+<h5>Next 8 Hours</h5>
+<div class="list-group">
+  {% for event in events %}
+  <div class="list-group-item">
+    <div class="d-flex justify-content-between">
+      <strong>{{ event.title }}</strong>
+      <span class="text-muted">{{ event.start_dt|date:"H:i" }}</span>
+    </div>
+    {% if event.location %}<small class="text-muted">📍 {{ event.location }}</small>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No events in the next 8 hours.</p>
+{% endif %}
+{% endblock %}

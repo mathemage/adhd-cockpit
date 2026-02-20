@@ -1,0 +1,45 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Intentions - ADHD Cockpit{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>🎯 Intentions</h2>
+  <a href="{% url 'intentions:add' %}" class="btn btn-primary">+ Add</a>
+</div>
+
+{% if intentions %}
+<div class="list-group mb-3">
+  {% for intention in intentions %}
+  <div class="list-group-item" id="intention-{{ intention.pk }}">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <p class="mb-1"><strong>When:</strong> {{ intention.trigger_text }}</p>
+        <p class="mb-1"><strong>Then:</strong> {{ intention.action_text }}</p>
+        {% if intention.streak > 0 %}<small class="text-success">🔥 Streak: {{ intention.streak }}</small>{% endif %}
+      </div>
+      <div class="d-flex gap-1 ms-2">
+        <form method="post" action="{% url 'intentions:mark_done' intention.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="updated_at" value="{{ intention.updated_at|date:'c' }}">
+          <button type="submit" class="btn btn-success btn-sm">✓ Done</button>
+        </form>
+        <form method="post" action="{% url 'intentions:snooze' intention.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="snooze_type" value="1h">
+          <button type="submit" class="btn btn-secondary btn-sm">💤 1h</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No active intentions. Add some!</p>
+{% endif %}
+
+{% if snoozed %}
+<h5 class="text-muted">Snoozed ({{ snoozed.count }})</h5>
+{% endif %}
+{% if done_today %}
+<h5 class="text-success">Done today ({{ done_today.count }})</h5>
+{% endif %}
+{% endblock %}

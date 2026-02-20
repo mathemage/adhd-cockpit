@@ -1,0 +1,36 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Start Session - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>⏱️ Start Work Session</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Tag (optional)</label>
+    <select name="tag_id" class="form-select" id="tag-select" onchange="updateEstimate(this)">
+      <option value="">-- No tag / new --</option>
+      {% for tag in tags %}
+      <option value="{{ tag.pk }}">{{ tag.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">New Tag Name (if not listed)</label>
+    <input type="text" name="tag_name" class="form-control" placeholder="e.g. writing, coding...">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Estimate (minutes)</label>
+    <input type="number" name="estimate_min" id="estimate-min" class="form-control" value="{{ default_estimate }}" min="1" max="240">
+  </div>
+  <button type="submit" class="btn btn-primary btn-lg w-100">🚀 Start Timer</button>
+</form>
+
+<script>
+const suggestions = {{ tag_suggestions_json|safe }};
+function updateEstimate(select) {
+  const tagId = select.value;
+  if (tagId && suggestions[tagId]) {
+    document.getElementById('estimate-min').value = suggestions[tagId];
+  }
+}
+</script>
+{% endblock %}

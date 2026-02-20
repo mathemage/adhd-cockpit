@@ -1,0 +1,32 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Export/Import - ADHD Cockpit{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>📤 Export Data</h5>
+        <p>Download all your data as JSON.</p>
+        <a href="/export/" class="btn btn-primary">Download Export</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>📥 Import Data</h5>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">JSON Export File</label>
+            <input type="file" name="json_file" accept=".json" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-success">Import</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

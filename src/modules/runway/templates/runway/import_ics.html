@@ -1,0 +1,14 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Import ICS - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>📥 Import Calendar (ICS)</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">ICS File</label>
+    <input type="file" name="ics_file" accept=".ics" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Import</button>
+  <a href="{% url 'runway:index' %}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}

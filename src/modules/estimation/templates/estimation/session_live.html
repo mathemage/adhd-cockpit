@@ -1,0 +1,18 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Session Live - ADHD Cockpit{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h2>⏱️ Session in Progress</h2>
+  {% if session.tag %}<p class="text-muted">{{ session.tag.name }}</p>{% endif %}
+  <p>Estimated: {{ session.estimate_min }} min</p>
+  
+  <div id="countdown" class="display-1 my-4"
+    hx-get="{% url 'estimation:session_countdown' session.pk %}"
+    hx-trigger="every 1s"
+    hx-swap="innerHTML">
+    Loading...
+  </div>
+  
+  <a href="{% url 'estimation:session_end' session.pk %}" class="btn btn-danger btn-lg mt-3">⏹️ End Session</a>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Storm Mode - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>⛈️ Storm Mode</h2>
+{% if last_mood %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h6>Last Mood</h6>
+    <p>Valence: {{ last_mood.valence }} | Arousal: {{ last_mood.arousal }}</p>
+    {% if last_mood.triggers %}<p class="text-muted small">{{ last_mood.triggers }}</p>{% endif %}
+  </div>
+</div>
+{% endif %}
+<div class="d-flex gap-2 mb-3">
+  <a href="{% url 'storm:mode' %}" class="btn btn-warning btn-lg">⛈️ Activate Storm Mode</a>
+  <a href="{% url 'storm:log' %}" class="btn btn-outline-secondary">Log Mood</a>
+</div>
+{% if recent %}
+<h5>Recent Moods</h5>
+<div class="list-group">
+  {% for m in recent %}
+  <div class="list-group-item">
+    <div class="d-flex justify-content-between">
+      <span>{{ m.dt|date:"D H:i" }}</span>
+      <span>V:{{ m.valence }} A:{{ m.arousal }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
