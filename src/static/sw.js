@@ -43,7 +43,7 @@ self.addEventListener('fetch', event => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(() =>
-        caches.match('/offline/').then(r => r || new Response('Offline', {status: 503}))
+        caches.match('/offline/').then(r => r || new Response('Network unavailable. Some features may be limited.', {status: 503}))
       )
     );
     return;
