@@ -48,7 +48,11 @@ def mark_done(request, pk):
     if updated_at_str:
         try:
             from django.utils.dateparse import parse_datetime
+            from django.utils.timezone import make_aware, is_naive
             client_updated_at = parse_datetime(updated_at_str)
+            if client_updated_at:
+                if is_naive(client_updated_at):
+                    client_updated_at = make_aware(client_updated_at)
             if client_updated_at and abs((intention.updated_at - client_updated_at).total_seconds()) > 1:
                 if request.headers.get("HX-Request"):
                     return HttpResponse(
