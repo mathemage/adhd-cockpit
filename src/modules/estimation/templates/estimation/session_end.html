@@ -1,0 +1,23 @@
+{% extends "cockpit/base.html" %}
+{% block title %}End Session - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>⏹️ End Session</h2>
+<p>Estimated: {{ session.estimate_min }} min</p>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Actual time (minutes)</label>
+    <input type="number" name="actual_min" class="form-control" min="1" max="480" placeholder="How long did it actually take?">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Interruptions</label>
+    <input type="number" name="interruptions" class="form-control" value="0" min="0">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control" rows="2"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Save &amp; Finish</button>
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Daily Check-in - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>✅ Daily Check-in</h2>
+<p>Review your active intentions for today.</p>
+{% for intention in intentions %}
+<div class="card mb-2">
+  <div class="card-body">
+    <p><strong>When:</strong> {{ intention.trigger_text }}</p>
+    <p><strong>Then:</strong> {{ intention.action_text }}</p>
+    <div class="d-flex gap-2">
+      <form method="post" action="{% url 'intentions:mark_done' intention.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-sm">✓ Done</button>
+      </form>
+      <form method="post" action="{% url 'intentions:snooze' intention.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="snooze_type" value="tomorrow">
+        <button type="submit" class="btn btn-secondary btn-sm">Tomorrow</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Log Sleep - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>🌙 Log Sleep</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Bed time</label>
+    <input type="datetime-local" name="bed_dt" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Wake time</label>
+    <input type="datetime-local" name="wake_dt" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Quality (1-5)</label>
+    <input type="number" name="quality" class="form-control" min="1" max="5" placeholder="Optional">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control" rows="2"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">💾 Save</button>
+</form>
+{% endblock %}

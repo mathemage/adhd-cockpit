@@ -1,0 +1,27 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Storm Mode Active - ADHD Cockpit{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-1">⛈️</h1>
+  <h2>Storm Mode Active</h2>
+  <p class="lead text-muted">It's okay. This feeling will pass.</p>
+  
+  <div class="card mx-auto" style="max-width:500px">
+    <div class="card-body">
+      <h5>Grounding Steps</h5>
+      <ol class="text-start">
+        <li>Take 3 deep breaths</li>
+        <li>Name 5 things you can see</li>
+        <li>Name 4 things you can touch</li>
+        <li>Name 3 things you can hear</li>
+        <li>What is the ONE next small action?</li>
+      </ol>
+    </div>
+  </div>
+  
+  <div class="mt-4 d-flex gap-2 justify-content-center">
+    <a href="{% url 'storm:log' %}" class="btn btn-warning">Log Mood</a>
+    <a href="/" class="btn btn-outline-secondary">Return to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

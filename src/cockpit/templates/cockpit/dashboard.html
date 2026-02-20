@@ -1,0 +1,104 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Dashboard - ADHD Cockpit{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <!-- Coach Card -->
+  <div class="col-12">
+    <div class="card coach-card" hx-get="/coach/htmx/" hx-trigger="load, every 30s" hx-swap="innerHTML">
+      <div class="card-body">
+        <h5 class="card-title">🧠 Coach Suggestions</h5>
+        {% for s in coach_suggestions %}
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <strong>{{ s.title }}</strong>
+            <p class="mb-0 text-muted small">{{ s.explanation }}</p>
+          </div>
+          <a href="{{ s.action_url }}" class="btn btn-sm btn-outline-primary ms-2">{{ s.action }}</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  
+  <!-- Estimation Card -->
+  <div class="col-md-6">
+    <div class="card card-module h-100">
+      <div class="card-body">
+        <h5 class="card-title">⏱️ Estimation</h5>
+        <p>Sessions today: <strong>{{ today_sessions }}</strong></p>
+        {% if high_error_tags %}
+        <p class="text-warning small">High error tags: {{ high_error_tags|join:", " }}</p>
+        {% endif %}
+        <a href="/estimation/start/" class="btn btn-primary btn-sm">Start Session</a>
+        <a href="/estimation/stats/" class="btn btn-outline-secondary btn-sm">Stats</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Sleep Card -->
+  <div class="col-md-6">
+    <div class="card card-module h-100">
+      <div class="card-body">
+        <h5 class="card-title">🌙 Sleep</h5>
+        {% if last_sleep %}
+        <p>Last sleep: <strong>{{ last_sleep.wake_dt|date:"D H:i" }}</strong></p>
+        {% else %}
+        <p class="text-muted">No sleep logged yet.</p>
+        {% endif %}
+        <a href="/sleep/log/" class="btn btn-primary btn-sm">Log Sleep</a>
+        <a href="/sleep/trends/" class="btn btn-outline-secondary btn-sm">Trends</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Intentions Card -->
+  <div class="col-md-6">
+    <div class="card card-module h-100">
+      <div class="card-body">
+        <h5 class="card-title">🎯 Intentions</h5>
+        <p>Active: <strong>{{ active_intentions }}</strong></p>
+        <a href="/intentions/" class="btn btn-primary btn-sm">View All</a>
+        <a href="/intentions/add/" class="btn btn-outline-secondary btn-sm">Add</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Storm Card -->
+  <div class="col-md-6">
+    <div class="card card-module h-100 {% if show_storm_suggestion %}border-danger{% endif %}">
+      <div class="card-body">
+        <h5 class="card-title">⛈️ Storm Mode</h5>
+        {% if last_mood %}
+        <p>Last mood: valence={{ last_mood.valence }}, arousal={{ last_mood.arousal }}</p>
+        {% else %}
+        <p class="text-muted">No mood logged yet.</p>
+        {% endif %}
+        {% if show_storm_suggestion %}
+        <div class="alert alert-warning py-1 small">High arousal detected!</div>
+        {% endif %}
+        <a href="/storm/mode/" class="btn btn-warning btn-sm">Storm Mode</a>
+        <a href="/storm/log/" class="btn btn-outline-secondary btn-sm">Log Mood</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Runway Card -->
+  <div class="col-12">
+    <div class="card card-module">
+      <div class="card-body">
+        <h5 class="card-title">📅 Runway</h5>
+        {% if next_event %}
+        <p>Next: <strong>{{ next_event.title }}</strong> at {{ next_event.start_dt|date:"D H:i" }}</p>
+        <div hx-get="/runway/countdown/" hx-trigger="every 60s" hx-swap="innerHTML">
+          Countdown loading...
+        </div>
+        {% else %}
+        <p class="text-muted">No upcoming events.</p>
+        {% endif %}
+        <a href="/runway/" class="btn btn-primary btn-sm">View Runway</a>
+        <a href="/runway/import/" class="btn btn-outline-secondary btn-sm">Import ICS</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

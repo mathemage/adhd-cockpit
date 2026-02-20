@@ -1,0 +1,31 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Log Mood - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>📝 Log Mood</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Valence (-2 to 2)</label>
+    <input type="range" name="valence" class="form-range" min="-2" max="2" step="1" value="0">
+    <div class="d-flex justify-content-between text-muted small">
+      <span>Very negative</span><span>Neutral</span><span>Very positive</span>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Arousal (0=calm to 4=frantic)</label>
+    <input type="range" name="arousal" class="form-range" min="0" max="4" step="1" value="2">
+    <div class="d-flex justify-content-between text-muted small">
+      <span>Calm</span><span>Normal</span><span>Frantic</span>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Triggers</label>
+    <input type="text" name="triggers" class="form-control" placeholder="What triggered this?">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control" rows="2"></textarea>
+  </div>
+  <button type="submit" class="btn btn-warning w-100">💾 Save Mood</button>
+</form>
+{% endblock %}

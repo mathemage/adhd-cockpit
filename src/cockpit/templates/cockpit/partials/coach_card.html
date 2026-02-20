@@ -1,0 +1,9 @@
+{% for s in coach_suggestions %}
+<div class="d-flex justify-content-between align-items-start mb-2">
+  <div>
+    <strong>{{ s.title }}</strong>
+    <p class="mb-0 text-muted small">{{ s.explanation }}</p>
+  </div>
+  <a href="{{ s.action_url }}" class="btn btn-sm btn-outline-primary ms-2">{{ s.action }}</a>
+</div>
+{% endfor %}

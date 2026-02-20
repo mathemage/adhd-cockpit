@@ -1,0 +1,22 @@
+{% extends "cockpit/base.html" %}
+{% block title %}Add Intention - ADHD Cockpit{% endblock %}
+{% block content %}
+<h2>🎯 Add Intention</h2>
+<p class="text-muted">Format: "When [trigger], I will [action]"</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">When (trigger)</label>
+    <textarea name="trigger_text" class="form-control" rows="2" placeholder="e.g. I feel overwhelmed and don't know where to start" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Then (action)</label>
+    <textarea name="action_text" class="form-control" rows="2" placeholder="e.g. I will write 3 tasks on paper and pick the smallest one" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Context Tags (optional)</label>
+    <input type="text" name="context_tags" class="form-control" placeholder="e.g. work, morning, stress">
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Save Intention</button>
+</form>
+{% endblock %}
